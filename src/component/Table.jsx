@@ -11,7 +11,10 @@ import {
 } from "@/components/ui/table";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { Deleteuser} from "./userReducer";
+import { Deleteuser} from "../store/userReducer";
+import { FaEye} from "react-icons/fa";
+import { MdDelete } from "react-icons/md";
+import { FiEdit } from "react-icons/fi";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
@@ -56,12 +59,12 @@ function Tableuser() {
 
     return (
         <>
-            
+                <h2 className="text-5xl font-bold mb-4 text-center mt-10">Product List</h2>
             <div className="flex items-center gap-2 mt-6 mb-4 ml-250">
                 <input
                     type="search"
                     placeholder="Search Here"
-                    className="border border-gray-400 py-2 px-4 rounded"
+                    className="border border-gray-400 py-2 px-4 rounded me-2"
                     value={filterText}
                     onChange={(e) => {
                         setFilterText(e.target.value);
@@ -92,6 +95,7 @@ function Tableuser() {
                             </span>
                         </TableHead>
                         <TableHead>Name</TableHead>
+                        <TableHead>Description</TableHead>
                         <TableHead>Image</TableHead>
                         <TableHead className="text-center">Product Info</TableHead>
                         <TableHead>Actions</TableHead>
@@ -104,6 +108,7 @@ function Tableuser() {
                             <TableRow key={user.id}>
                                 <TableCell>{user.id}</TableCell>
                                 <TableCell>{user.name}</TableCell>
+                                <TableCell>{user.description}</TableCell>
                                 <TableCell>
                                     <img
                                         src={user.image || "/placeholder.png"}
@@ -144,16 +149,23 @@ function Tableuser() {
                                 <TableCell>
                                     <Link
                                         to={`/edit/${user.id}`}
-                                        className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1 px-3 rounded me-2"
+                                        className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-1 px-3 rounded me-2 inline-flex items-center gap-1"
                                     >
-                                        Edit
+                                        <FiEdit /> Edit
                                     </Link>
                                     <button
                                         onClick={() => handleDelete(user.id)}
-                                        className="bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-3 rounded"
+                                        className="bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-3 rounded me-2 inline-flex items-center gap-1"
                                     >
-                                        Delete
+                                        <MdDelete /> Delete
                                     </button>
+
+                                    <Link
+                                        to={`/viewuser/${user.id}`}
+                                        className="bg-green-500 hover:bg-green-600 text-white font-bold py-1 px-3 rounded me-2 inline-flex items-center gap-1"
+                                    >
+                                        <FaEye /> View
+                                    </Link>
                                 </TableCell>
                             </TableRow>
                         ))
